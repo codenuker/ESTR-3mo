@@ -1824,3 +1824,4 @@ date,value,reported,computed,current_accounts,deposit_facility,reserve_requireme
 2026-12-19,1972048.0,1972048.0,,,,177314.0,,,not_cross_checked,ECB reported,https://data-api.ecb.europa.eu/service/data/ILM/D.U2.C.EXLIQ+L020100+L020200+MRR+A050500.U2.EUR?startPeriod=2024-09-27&format=csvdata
 2026-12-20,1972048.0,1972048.0,,,,177314.0,,,not_cross_checked,ECB reported,https://data-api.ecb.europa.eu/service/data/ILM/D.U2.C.EXLIQ+L020100+L020200+MRR+A050500.U2.EUR?startPeriod=2024-09-27&format=csvdata
 2026-12-21,1968409.0,1968409.0,1968409.505052,360518.80670767,1785351.5295252,177314.0,146.83118079,-0.505052,ok,ECB reported,https://data-api.ecb.europa.eu/service/data/ILM/D.U2.C.EXLIQ+L020100+L020200+MRR+A050500.U2.EUR?startPeriod=2024-09-27&format=csvdata
+2026-12-22,1994012.0,1994012.0,1994011.0,502897.0,1668611.0,177314.0,183.0,1.0,ok,ECB reported,https://www.ecb.europa.eu/stats/pdf/monetary/lm/liq_daily_2026.zip
