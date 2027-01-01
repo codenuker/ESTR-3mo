@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "unit": "EUR millions",
-  "last_check": "2027-01-01T22:27:29+00:00",
-  "last_success": "2027-01-01T22:27:28+00:00",
+  "last_check": "2027-01-01T22:28:26+00:00",
+  "last_success": "2027-01-01T22:28:24+00:00",
   "latest_data_check_succeeded": true,
   "latest_source_date": "2026-12-30",
   "history_complete": true,
