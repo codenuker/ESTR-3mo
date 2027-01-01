@@ -98,12 +98,16 @@ def collect(source_dir=None):
         if name!='api' and any(not d.startswith(name+'-') for d in values): raise ValueError('Wrong archive year')
         return name,values,meta
     successful={}
+    archive_pending=False
     with ThreadPoolExecutor(max_workers=4) as pool:
         futures={pool.submit(retrieve,j):j[0] for j in jobs}
         for future in as_completed(futures):
             try:
                 name,values,meta=future.result(); successful[name]=(values,meta)
-            except Exception as exc: source_warnings.append(f'{futures[future]}: {exc}')
+            except Exception as exc:
+                if futures[future]==str(today.year) and getattr(exc,'code',None)==404:
+                    archive_pending=True
+                source_warnings.append(f'{futures[future]}: {exc}')
     for name,url in jobs:
         if name not in successful: continue
         values,meta=successful[name]; sources[url]=meta; fresh+=1
@@ -137,6 +141,14 @@ def collect(source_dir=None):
     oldvalues={r['date']:r['value'] for r in old.get('records',[])}
     revised=sum(r['date'] in oldvalues and r['value']!=oldvalues[r['date']] for r in records)
     missing_years=[y for y in range(2021,today.year+1) if str(y) not in state]
+    # At rollover the annual ZIP can lag the live API. Keep the 404 in
+    # source diagnostics and require continuous coverage through the API date.
+    api_last=max(successful['api'][0],default=None) if 'api' in successful else None
+    if (archive_pending and today.month==1 and today.day<=7 and api_last
+            and (today-timedelta(days=5)).isoformat()<=api_last<=today.isoformat()
+            and api_last>=last.isoformat() and today.year in missing_years):
+        missing_years.remove(today.year)
+        warnings=[w for w in warnings if not w.startswith(f'{today.year}:')]
     complete=bool(records and not missing and not missing_years)
     if missing: warnings.insert(0,f'{len(missing)} missing weekday observations; never interpolated')
     current_sources=[name for name in ('api',str(today.year)) if name in successful]
