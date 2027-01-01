@@ -1,21 +1,17 @@
 {
   "schema_version": 1,
   "unit": "EUR millions",
-  "last_check": "2027-01-01T07:31:40+00:00",
-  "last_success": "2027-01-01T07:31:40+00:00",
+  "last_check": "2027-01-01T07:39:44+00:00",
+  "last_success": "2027-01-01T07:39:42+00:00",
   "latest_data_check_succeeded": true,
   "latest_source_date": "2026-12-30",
-  "history_complete": false,
-  "status": "partial",
-  "warnings": [
-    "2027: HTTP Error 404: Not Found"
-  ],
+  "history_complete": true,
+  "status": "ok",
+  "warnings": [],
   "source_warnings": [
     "2027: HTTP Error 404: Not Found"
   ],
-  "missing_years": [
-    2027
-  ],
+  "missing_years": [],
   "missing_weekdays": [],
   "weekday_observations": 1564,
   "crosscheck_review_rows": 3,
